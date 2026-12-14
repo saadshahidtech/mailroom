@@ -78,3 +78,6 @@ The report command touches: src/mailroom/report.py (new), src/mailroom/commands.
 
 ## Step 20
 New rule: the preview must not repeat the subject. Tests would catch: preview equal to subject is a problem, a different preview is fine, issue-01 still OK. The type checker catches nothing about this (it is all str). Only a person can judge whether a preview is actually useful or the subject is a good one.
+
+## Step 24
+The current checks will let an http:// link through: rule 4 only looks for the shape [text](url), not that the url starts with https. When I add the https rule, an older test may disagree: issue-01 uses https so it is fine, but the README-style rule text in docs/email-rules.md says https://... so the rule is already the owner's (my) call, not Claude's. I decide whether the rule or the older test is wrong.
