@@ -14,3 +14,5 @@ No real emails are ever sent.
 - I give the expected answers; you write them as checks, show them failing, then write the code.
 - Never read today's date inside the logic. The run date is passed in on the command line.
 - When something breaks, show me the full error before changing anything. Fix the data, not the code, when the data is wrong.
+- Subject and preview length count what Python's len() counts (code points), not what a reader sees. An emoji with a skin tone counts as 2. This is my decision, and a test proves it.
+- Tests first: I decide the test cases and their expected answers. Never change an expected answer to make a test pass.
