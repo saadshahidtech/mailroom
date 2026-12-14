@@ -5,6 +5,7 @@ import time
 
 from mailroom.dates import next_send, parse_date
 from mailroom.errors import MailroomError
+from mailroom.guard import check_recipient, recipients_from_hook
 from mailroom.issue_rules import Issue
 from mailroom.plan import build_plan, left_unfilled, read_plan, write_plan
 from mailroom.sender import send_plan, send_plan_at_once
@@ -33,6 +34,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--latency", type=float, default=0.0)
     p = sub.add_parser("report")
     p.add_argument("--run-date", type=parse_date, required=True)
+    sub.add_parser("guard", help="read a Claude Code hook's JSON on stdin; exit 2 to refuse a non-practice recipient")
     p = sub.add_parser("check")
     p.add_argument("issue")
     p = sub.add_parser("next-send")
@@ -64,6 +66,12 @@ def run(args: argparse.Namespace) -> None:
         print(f"{len(result.accepted)} accepted, {len(result.problems)} problems")
         if result.problems:
             sys.exit(1)
+    elif args.command == "guard":
+        for address in recipients_from_hook(sys.stdin.read()):
+            reason = check_recipient(address)
+            if reason:
+                print(reason, file=sys.stderr)
+                sys.exit(2)
     elif args.command == "report":
         print(build_report(read_subscribers("data/subscribers.csv"), args.run_date))
     elif args.command == "send":
