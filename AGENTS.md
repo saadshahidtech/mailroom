@@ -27,3 +27,5 @@ No real emails are ever sent.
 - Send with a limit on how many requests are in flight at once (`--at-once`).
 - Decision: Mailroom keeps httpx, not the vendor SDK. I read the SDK source: it has a 30 s timeout and never retries, so we would write the retry and the key anyway.
 - The practice server is a local Python stand-in (tools/practice_server.py), because the npx one was not allowed to run in this session. Use 127.0.0.1: on Windows `localhost` tried IPv6 first and made each request ~2 s slower.
+- Every change goes on a branch and arrives as a pull request. Nothing is pushed straight to main.
+- A pull request shows its evidence: what, why, and the real output of pytest, pyright and the issue check.

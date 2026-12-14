@@ -131,3 +131,12 @@ def test_issue_personalizes_the_greeting():
     assert "{{first_name}}" not in issue.personalize("Ayesha")
     assert len(issue.links) == 1
     assert issue.subject == "The Steep Club opens Monday"
+
+
+def test_preview_that_repeats_the_subject_is_a_problem():
+    problems = check_issue(make_issue(subject="Same words", preview="Same words"))
+    assert len(problems) == 1 and "repeat" in problems[0]
+
+
+def test_different_preview_is_fine():
+    assert check_issue(make_issue(subject="One thing", preview="Another thing")) == []

@@ -75,3 +75,6 @@ Stop everything: no file, wrong columns (nothing else can be trusted). Report an
 
 ## Step 19
 The report command touches: src/mailroom/report.py (new), src/mailroom/commands.py, tests/test_report.py (new). Not data/, not issue rules.
+
+## Step 20
+New rule: the preview must not repeat the subject. Tests would catch: preview equal to subject is a problem, a different preview is fine, issue-01 still OK. The type checker catches nothing about this (it is all str). Only a person can judge whether a preview is actually useful or the subject is a good one.
