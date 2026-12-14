@@ -67,6 +67,8 @@ def check_issue(text: str) -> list[str]:
         preview = lines[1].removeprefix("Preview:").strip()
         if len(preview) > PREVIEW_MAX:
             problem(2, f"Preview is {len(preview)} characters, the limit is {PREVIEW_MAX}")
+        if preview and preview == lines[0].removeprefix("Subject:").strip():
+            problem(2, "Preview repeats the subject")
     else:
         problem(2, "the Subject line must be followed by a Preview line")
 
