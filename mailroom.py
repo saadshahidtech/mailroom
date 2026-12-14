@@ -116,8 +116,7 @@ def main(argv):
         with open(args.issue, encoding="utf-8") as f:
             problems = check_issue(f.read())
         if problems:
-            print("
-".join(problems))
+            print(chr(10).join(problems))
             sys.exit(1)
         print("OK")
     elif args.command == "next-send":
