@@ -140,3 +140,8 @@ def test_preview_that_repeats_the_subject_is_a_problem():
 
 def test_different_preview_is_fine():
     assert check_issue(make_issue(subject="One thing", preview="Another thing")) == []
+
+
+def test_http_link_is_a_problem():
+    problems = check_issue(make_issue(link="[Join](http://kettlebird.example/join)"))
+    assert len(problems) == 1 and "https" in problems[0]

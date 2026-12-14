@@ -80,6 +80,11 @@ def check_issue(text: str) -> list[str]:
         number = links[1] if len(links) > 1 else len(lines)
         problem(number, f"expected exactly one main link, found {len(links)}")
 
+    for n, line in enumerate(lines, start=1):
+        for link in LINK.findall(line):
+            if "](https://" not in link:
+                problem(n, "the link must start with https://")
+
     filled = [(n, line) for n, line in enumerate(lines, start=1) if line.strip()]
     last_two = filled[-2:]
     if len(last_two) < 2 or not last_two[0][1].startswith("You're getting this because"):
