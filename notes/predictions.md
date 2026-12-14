@@ -72,3 +72,6 @@ Stop everything: no file, wrong columns (nothing else can be trusted). Report an
 
 ### Results after running 14-18 (appended; the predictions above were not edited)
 14 matched. 15 matched (200 + id). 16: 422/404 matched via the stand-in server. 17: predicted 7.2 s / 1.5 s, got 7.8 s / 2.1 s (extra is startup). First attempt with `localhost` took 56.6 s: I had not predicted Windows trying IPv6 first. 18: SDK confirmed 30 s timeout, no retry.
+
+## Step 19
+The report command touches: src/mailroom/report.py (new), src/mailroom/commands.py, tests/test_report.py (new). Not data/, not issue rules.

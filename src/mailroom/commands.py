@@ -8,6 +8,7 @@ from mailroom.errors import MailroomError
 from mailroom.issue_rules import Issue
 from mailroom.plan import build_plan, left_unfilled, read_plan, write_plan
 from mailroom.sender import send_plan, send_plan_at_once
+from mailroom.report import build_report
 from mailroom.signups import read_signups
 from mailroom.subscribers import count_by_group, new_since, read_subscribers
 
@@ -30,6 +31,8 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--from-plan", help="send a plan file (checked again first)")
     p.add_argument("--at-once", type=int, default=1)
     p.add_argument("--latency", type=float, default=0.0)
+    p = sub.add_parser("report")
+    p.add_argument("--run-date", type=parse_date, required=True)
     p = sub.add_parser("check")
     p.add_argument("issue")
     p = sub.add_parser("next-send")
@@ -61,6 +64,8 @@ def run(args: argparse.Namespace) -> None:
         print(f"{len(result.accepted)} accepted, {len(result.problems)} problems")
         if result.problems:
             sys.exit(1)
+    elif args.command == "report":
+        print(build_report(read_subscribers("data/subscribers.csv"), args.run_date))
     elif args.command == "send":
         send(args)
     elif args.command == "check":
