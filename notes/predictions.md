@@ -62,3 +62,13 @@ Inside the model: the shape rule "date is a real date" can live there, and "emai
 
 ## Step 13
 Stop everything: no file, wrong columns (nothing else can be trusted). Report and carry on: a bad date in one row, a Gmail address, an issue with two links (each is a problem to list with its row/line). Expect 6 problems at once for new-signups.csv (4 shape + Gmail + Tom), exit code 1; a missing file prints one sentence and exits 2.
+
+## Steps 14-18 (written before running them)
+14: the run date is text in the file: "2026-11-20". company_address and unsubscribe_url are filled with made-up values. 24 emails, nothing left as {{...}}.
+15: a good email returns 200 and a body with an id.
+16: no subject -> 422, unknown id -> 404, server off -> no status (connection error). 4xx never retried.
+17: 24 x 0.3 s = 7.2 s one by one; five at a time = 5 waves x 0.3 = 1.5 s.
+18: the vendor SDK does not retry on its own (I will read its source to confirm). Mailroom keeps httpx: fewer dependencies, we control retries and the idempotency key.
+
+### Results after running 14-18 (appended; the predictions above were not edited)
+14 matched. 15 matched (200 + id). 16: 422/404 matched via the stand-in server. 17: predicted 7.2 s / 1.5 s, got 7.8 s / 2.1 s (extra is startup). First attempt with `localhost` took 56.6 s: I had not predicted Windows trying IPv6 first. 18: SDK confirmed 30 s timeout, no retry.

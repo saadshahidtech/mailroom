@@ -5,7 +5,7 @@ It counts subscribers, checks an issue before it goes out, and sends it to a pra
 No real emails are ever sent.
 
 ## How I learn
-- I have completed lessons up to 14.6 of The AI Agent Factory (updated as I go).
+- I have completed lessons up to 14.9 of The AI Agent Factory (updated as I go).
 - Use only what I have learned so far. If you need something newer, stop, name it, and let me decide.
 - Anything new: ask me to predict the result before you run it.
 
@@ -22,3 +22,8 @@ No real emails are ever sent.
 - Pass Subscriber and Issue objects around, never raw rows or raw text. Column names in quotes appear only in the code that reads the CSV.
 - Data from outside goes through the Pydantic model before any code uses it. The model checks the shape; our own rules check the meaning.
 - Report every problem with its row, and exit 1. Exit 2 and one plain sentence (no traceback) for a user's mistake such as a missing file or wrong columns.
+- The key and the address come from the environment (RESEND_API_KEY, RESEND_API_URL). Sending works only against localhost / 127.0.0.1, and only to @resend.dev or @example.com recipients.
+- Handle each HTTP status on purpose. Never retry a 4xx. Retry only server errors and connection failures, and every send has an idempotency key.
+- Send with a limit on how many requests are in flight at once (`--at-once`).
+- Decision: Mailroom keeps httpx, not the vendor SDK. I read the SDK source: it has a 30 s timeout and never retries, so we would write the retry and the key anyway.
+- The practice server is a local Python stand-in (tools/practice_server.py), because the npx one was not allowed to run in this session. Use 127.0.0.1: on Windows `localhost` tried IPv6 first and made each request ~2 s slower.

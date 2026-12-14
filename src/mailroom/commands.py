@@ -1,9 +1,13 @@
 import argparse
+import asyncio
 import sys
+import time
 
 from mailroom.dates import next_send, parse_date
 from mailroom.errors import MailroomError
 from mailroom.issue_rules import Issue
+from mailroom.plan import build_plan, left_unfilled, read_plan, write_plan
+from mailroom.sender import send_plan, send_plan_at_once
 from mailroom.signups import read_signups
 from mailroom.subscribers import count_by_group, new_since, read_subscribers
 
@@ -18,6 +22,14 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("file")
     p.add_argument("--run-date", type=parse_date)
     p.add_argument("--strict", action="store_true", help="stop at the first problem")
+    p = sub.add_parser("send")
+    p.add_argument("issue", nargs="?")
+    p.add_argument("--run-date", type=parse_date)
+    p.add_argument("--dry-run", action="store_true", help="write the plan, send nothing")
+    p.add_argument("--out", default="outbox/plan.json")
+    p.add_argument("--from-plan", help="send a plan file (checked again first)")
+    p.add_argument("--at-once", type=int, default=1)
+    p.add_argument("--latency", type=float, default=0.0)
     p = sub.add_parser("check")
     p.add_argument("issue")
     p = sub.add_parser("next-send")
@@ -49,6 +61,8 @@ def run(args: argparse.Namespace) -> None:
         print(f"{len(result.accepted)} accepted, {len(result.problems)} problems")
         if result.problems:
             sys.exit(1)
+    elif args.command == "send":
+        send(args)
     elif args.command == "check":
         with open(args.issue, encoding="utf-8") as f:
             problems = Issue(f.read()).check()
@@ -58,3 +72,29 @@ def run(args: argparse.Namespace) -> None:
         print("OK")
     elif args.command == "next-send":
         print(next_send(args.run_date).isoformat())
+
+
+def send(args: argparse.Namespace) -> None:
+    if args.from_plan:
+        plan = read_plan(args.from_plan)
+    else:
+        if not args.issue or not args.run_date:
+            raise MailroomError("send needs an issue file and --run-date (or --from-plan).")
+        issue = Issue.from_file(args.issue)
+        problems = issue.check()
+        if problems:
+            print(chr(10).join(problems))
+            raise MailroomError("The issue breaks the rules, so nothing was planned.")
+        plan = build_plan(issue, read_subscribers("data/subscribers.csv"), args.run_date)
+        if left_unfilled(plan):
+            raise MailroomError("Some placeholders were left unfilled.")
+        if args.dry_run:
+            write_plan(plan, args.out)
+            print(f"wrote {len(plan.emails)} emails to {args.out}")
+            return
+    started = time.perf_counter()
+    if args.at_once > 1:
+        ids = asyncio.run(send_plan_at_once(plan, args.at_once, latency=args.latency))
+    else:
+        ids = send_plan(plan, latency=args.latency)
+    print(f"sent {len(ids)} emails in {time.perf_counter() - started:.1f}s")
