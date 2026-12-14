@@ -78,3 +78,6 @@ The report command touches: src/mailroom/report.py (new), src/mailroom/commands.
 
 ## Step 20
 New rule: the preview must not repeat the subject. Tests would catch: preview equal to subject is a problem, a different preview is fine, issue-01 still OK. The type checker catches nothing about this (it is all str). Only a person can judge whether a preview is actually useful or the subject is a good one.
+
+## Step 25
+The guard must read from the hook JSON: tool_input.to (a string or a list of addresses). It refuses (exit 2, reason on stderr) if any recipient is not a practice address; otherwise exit 0. Bad JSON or no recipient: exit 0 for tools it does not know (not a send), since it is not its job to block them.
