@@ -4,3 +4,11 @@ version = "0.1.0"
 description = "A small newsletter tool for Kettlebird Tea's Steep Club."
 requires-python = ">=3.12"
 dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

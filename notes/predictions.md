@@ -20,3 +20,23 @@ Next send for run dates: 2026-11-20 -> 2026-12-07; 2026-12-07 -> 2027-01-04 (the
 ## Step 3
 Yes, it will crash. Last line: `ValueError: day is out of range for month` (strptime) -- raised from parse_date, called by new_since (in a list comprehension).
 The error will NOT name the row or Jonas; it only shows the bad text in some versions. I expect I cannot tell which row from the message alone.
+
+## Step 4
+checks.py has 6 asserts-worth of behavior: count total, count per group, new_since(30) = 7, next_send x3. As one test per behavior I expect 6 tests (total, groups, new-since, and three next-send cases).
+
+## Step 5 (subject cases, decided by me, before any code)
+| case | subject | expected |
+|---|---|---|
+| empty | `Subject: ` | problem (empty) |
+| 49 chars | | ok |
+| exactly 50 | | ok |
+| 51 | | problem |
+| normal | "The Steep Club opens Monday" | ok |
+| no Subject line | issue starts with Preview | problem |
+Green only proves the rule agrees with my six cases; a check returning [] would pass the ok cases but fail 3 of 6.
+
+## Step 6
+Two cases per rule (ok / broken) for preview (90), greeting, one link, footer; plus one issue with two problems at once (91-char preview and no footer) must report both. issue-01.md must print OK. Link rule: `{{unsubscribe_url}}` is not a link (no square-bracket-and-parens form).
+
+## Step 7
+Reader sees 20 characters in "👍🏽 Thanks for joining" (emoji, space, 18 letters); len() says 21 because the skin-tone emoji is 2 code points. Decision: this project counts what Python's len() counts (code points), because the rule and the tests then agree with the code; recorded in AGENTS.md and a test.
