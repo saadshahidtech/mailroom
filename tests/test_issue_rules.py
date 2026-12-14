@@ -9,8 +9,9 @@ FOOTER = (
 )
 
 
-def make_issue(subject="Hello", preview="A short preview", greeting="Hi {{first_name}},",
-               link="[Join](https://kettlebird.example/join)", footer=FOOTER):
+def make_issue(subject: str | None = "Hello", preview: str | None = "A short preview",
+               greeting: str = "Hi {{first_name}},",
+               link: str = "[Join](https://kettlebird.example/join)", footer: str = FOOTER) -> str:
     parts = []
     if subject is not None:
         parts.append(f"Subject: {subject}")
@@ -120,3 +121,13 @@ def test_subject_length_counts_python_characters_not_what_a_reader_sees():
     # 49 letters + 2 code points = 51 by len(), although a reader sees 50 characters
     assert check_subject("Subject: " + "a" * 49 + thumbs_up) != []
     assert check_subject("Subject: " + "a" * 48 + thumbs_up) == []
+
+
+def test_issue_personalizes_the_greeting():
+    from mailroom.issue_rules import Issue
+
+    issue = Issue.from_file("issues/issue-01.md")
+    assert "Hi Ayesha," in issue.personalize("Ayesha")
+    assert "{{first_name}}" not in issue.personalize("Ayesha")
+    assert len(issue.links) == 1
+    assert issue.subject == "The Steep Club opens Monday"

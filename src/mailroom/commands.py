@@ -2,11 +2,11 @@ import argparse
 import sys
 
 from mailroom.dates import next_send, parse_date
-from mailroom.issue_rules import check_issue
+from mailroom.issue_rules import Issue
 from mailroom.subscribers import count_by_group, new_since, read_subscribers
 
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="mailroom")
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("subscribers")
@@ -28,7 +28,7 @@ def main(argv=None):
             print(f"  {group}: {n}")
     elif args.command == "check":
         with open(args.issue, encoding="utf-8") as f:
-            problems = check_issue(f.read())
+            problems = Issue(f.read()).check()
         if problems:
             print(chr(10).join(problems))
             sys.exit(1)

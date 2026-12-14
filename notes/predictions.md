@@ -43,3 +43,11 @@ Reader sees 20 characters in "👍🏽 Thanks for joining" (emoji, space, 18 let
 
 ## Step 8
 Every test breaks, but only on its import line: `from mailroom import ...` must become `from mailroom.dates import ...` etc. The behavior asserts are unchanged. Also the data paths ("data/subscribers.csv") still work because pytest runs from the project root.
+
+## Step 9
+A crash is better than a wrong answer: a crash is loud and shows where; a wrong answer ships silently.
+Here I expect new_since(ROWS, "2026-11-20", 30) to crash with `TypeError: unsupported operand type(s) for -: 'str' and 'datetime.timedelta'` (it will not give a wrong answer). Pyright should flag the str-for-date call without running anything.
+
+## Step 10
+print(subscriber) will show the dataclass repr: Subscriber(first_name='Ayesha', last_name='Khan', email='ayesha.khan@example.com', group='tea-curious', joined_on=datetime.date(2026, 9, 14), consent='waitlist form').
+personalize("Ayesha") returns the issue text with {{first_name}} replaced, starting "Hi Ayesha,".

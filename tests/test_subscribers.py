@@ -28,3 +28,10 @@ def test_next_send_on_a_send_day_is_the_following_month():
 
 def test_next_send_at_year_end_rolls_into_january():
     assert next_send(date(2026, 12, 31)) == date(2027, 1, 4)
+
+
+def test_a_subscriber_prints_with_a_real_date_and_has_a_full_name():
+    first = ROWS[0]
+    assert first.joined_on == date(2026, 9, 14)
+    assert first.full_name == "Ayesha Khan"
+    assert "joined_on=datetime.date(2026, 9, 14)" in repr(first)
