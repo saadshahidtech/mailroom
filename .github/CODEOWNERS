@@ -1,0 +1,7 @@
+# Risky files: they decide what is sent and to whom, or how changes are checked.
+/src/mailroom/sender.py   @saadtechgeek
+/src/mailroom/guard.py    @saadtechgeek
+/src/mailroom/plan.py     @saadtechgeek
+/.github/                 @saadtechgeek
+/AGENTS.md                @saadtechgeek
+/REVIEW.md                @saadtechgeek
