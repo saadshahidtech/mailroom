@@ -1,0 +1,6 @@
+[project]
+name = "mailroom"
+version = "0.1.0"
+description = "A small newsletter tool for Kettlebird Tea's Steep Club."
+requires-python = ">=3.12"
+dependencies = []
