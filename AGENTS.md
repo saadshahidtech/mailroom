@@ -5,7 +5,7 @@ It counts subscribers, checks an issue before it goes out, and sends it to a pra
 No real emails are ever sent.
 
 ## How I learn
-- I have completed lessons up to 14.3 of The AI Agent Factory (updated as I go).
+- I have completed lessons up to 14.6 of The AI Agent Factory (updated as I go).
 - Use only what I have learned so far. If you need something newer, stop, name it, and let me decide.
 - Anything new: ask me to predict the result before you run it.
 
@@ -20,3 +20,5 @@ No real emails are ever sent.
 - On this Windows machine, an Application Control policy blocks the `mailroom` launcher exe, so run it as `uv run python -m mailroom ...` (same thing as `uv run mailroom ...`).
 - Every function has type hints, and `uv run python -m pyright` must be clean.
 - Pass Subscriber and Issue objects around, never raw rows or raw text. Column names in quotes appear only in the code that reads the CSV.
+- Data from outside goes through the Pydantic model before any code uses it. The model checks the shape; our own rules check the meaning.
+- Report every problem with its row, and exit 1. Exit 2 and one plain sentence (no traceback) for a user's mistake such as a missing file or wrong columns.

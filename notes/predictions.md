@@ -51,3 +51,14 @@ Here I expect new_since(ROWS, "2026-11-20", 30) to crash with `TypeError: unsupp
 ## Step 10
 print(subscriber) will show the dataclass repr: Subscriber(first_name='Ayesha', last_name='Khan', email='ayesha.khan@example.com', group='tea-curious', joined_on=datetime.date(2026, 9, 14), consent='waitlist form').
 personalize("Ayesha") returns the issue text with {{first_name}} replaced, starting "Hi Ayesha,".
+
+## Step 11
+Model rules: email looks like one, group is one of three names, joined_on a real ISO date, consent not empty.
+Of the 8 rows I expect 4 accepted: Maria, Sara (gmail looks like an email), Tom (2027 is a real date), Ines.
+Rejected: Omar (no email), Lena (no consent), Kofi ("Gift Buyers" is not a group name), Hana (21/10/2026 is not an ISO date).
+
+## Step 12
+Inside the model: the shape rule "date is a real date" can live there, and "email is a valid shape". It CANNOT hold rules that need outside information: the sending domain (a business choice) is expressible, but "joined after the run date" needs the run date, which the model does not know when the CSV row is read. So: domain = my own rule (could be a validator, kept outside for clarity); future date = cannot live in the model. After both rules only Maria and Ines are accepted.
+
+## Step 13
+Stop everything: no file, wrong columns (nothing else can be trusted). Report and carry on: a bad date in one row, a Gmail address, an issue with two links (each is a problem to list with its row/line). Expect 6 problems at once for new-signups.csv (4 shape + Gmail + Tom), exit code 1; a missing file prints one sentence and exits 2.
