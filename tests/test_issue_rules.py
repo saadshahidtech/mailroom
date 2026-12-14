@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from mailroom import check_issue, check_subject
+from mailroom.issue_rules import check_issue, check_subject
 
 FOOTER = (
     "Steep well,\nThe team\n\n"

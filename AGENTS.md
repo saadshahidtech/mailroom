@@ -5,7 +5,7 @@ It counts subscribers, checks an issue before it goes out, and sends it to a pra
 No real emails are ever sent.
 
 ## How I learn
-- I have completed lessons up to 13.12 of The AI Agent Factory (updated as I go).
+- I have completed lessons up to 14.1 of The AI Agent Factory (updated as I go).
 - Use only what I have learned so far. If you need something newer, stop, name it, and let me decide.
 - Anything new: ask me to predict the result before you run it.
 
@@ -16,3 +16,5 @@ No real emails are ever sent.
 - When something breaks, show me the full error before changing anything. Fix the data, not the code, when the data is wrong.
 - Subject and preview length count what Python's len() counts (code points), not what a reader sees. An emoji with a skin tone counts as 2. This is my decision, and a test proves it.
 - Tests first: I decide the test cases and their expected answers. Never change an expected answer to make a test pass.
+- One module per job in src/mailroom/. Only commands.py prints.
+- On this Windows machine, an Application Control policy blocks the `mailroom` launcher exe, so run it as `uv run python -m mailroom ...` (same thing as `uv run mailroom ...`).

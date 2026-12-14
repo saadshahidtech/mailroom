@@ -40,3 +40,6 @@ Two cases per rule (ok / broken) for preview (90), greeting, one link, footer; p
 
 ## Step 7
 Reader sees 20 characters in "👍🏽 Thanks for joining" (emoji, space, 18 letters); len() says 21 because the skin-tone emoji is 2 code points. Decision: this project counts what Python's len() counts (code points), because the rule and the tests then agree with the code; recorded in AGENTS.md and a test.
+
+## Step 8
+Every test breaks, but only on its import line: `from mailroom import ...` must become `from mailroom.dates import ...` etc. The behavior asserts are unchanged. Also the data paths ("data/subscribers.csv") still work because pytest runs from the project root.
