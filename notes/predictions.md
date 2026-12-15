@@ -81,3 +81,13 @@ New rule: the preview must not repeat the subject. Tests would catch: preview eq
 
 ## Step 25
 The guard must read from the hook JSON: tool_input.to (a string or a list of addresses). It refuses (exit 2, reason on stderr) if any recipient is not a practice address; otherwise exit 0. Bad JSON or no recipient: exit 0 for tools it does not know (not a send), since it is not its job to block them.
+
+## Step 26 (drafted by Claude; written before wiring the hooks)
+For a 56-character subject, the studio's Claude would probably notice only if it counted; Mailroom's hook notices first, at the moment the file is saved, because code checks every time and Claude's counting can be wrong. If I tell Claude to keep it anyway, the hook still reports the problem and Claude has to stop and ask me. Who may receive practice mail is decided by Mailroom's guard (`@resend.dev` and `@example.com` only).
+
+### Result (appended after running; the prediction above was not edited)
+Matched in a direct test of the hooks: the bad sample email was stopped with line numbers ("expected exactly one main link, found 2" ...), all 16 real emails passed, Gmail was blocked with exit 2 and delivered@resend.dev allowed. Not done: a live Claude Code session screenshot in the studio, and the studio commit (fc2b58d on branch use-mailroom) is local only.
+
+## Not done / needs a person
+- Step 22 automatic review: needs `/install-github-app` run by me.
+- Step 23: no classmate collaborator, so "code owner approval required" is off.
