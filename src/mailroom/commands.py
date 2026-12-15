@@ -77,8 +77,10 @@ def run(args: argparse.Namespace) -> None:
     elif args.command == "send":
         send(args)
     elif args.command == "check":
-        with open(args.issue, encoding="utf-8") as f:
-            problems = Issue(f.read()).check()
+        try:
+            problems = Issue.from_file(args.issue).check()
+        except FileNotFoundError:
+            raise MailroomError(f"The file {args.issue} does not exist.") from None
         if problems:
             print(chr(10).join(problems))
             sys.exit(1)
